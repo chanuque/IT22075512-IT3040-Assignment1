@@ -1,0 +1,16 @@
+REM ============================================================================
+REM IT3040 - Assignment 1 (Option 1) - Run commands
+REM Student: C G Gunasekera (IT22075512)
+REM ============================================================================
+
+REM 1) One-time setup (run once after extracting the project to D:\test_automation)
+cd /d D:\test_automation
+pip install -U pip
+pip install playwright openpyxl
+playwright install
+
+REM 2) Run the automation (this fills columns E "Actual output" and F "Status")
+python test_automation.py --excel "test_automation/Assignment 1 - Test cases.xlsx" --url "https://www.pixelssuite.com/chat-translator" --wait-ms 5000 --type-delay-ms 80 --slow-mo-ms 200 --save-every 1 --keep-open
+
+REM 3) Optional: re-run with a longer wait time if the network is slow
+python test_automation.py --excel "test_automation/Assignment 1 - Test cases.xlsx" --url "https://www.pixelssuite.com/chat-translator" --wait-ms 8000 --type-delay-ms 80 --slow-mo-ms 200 --save-every 1 --keep-open
